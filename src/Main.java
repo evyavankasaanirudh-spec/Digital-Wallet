@@ -52,8 +52,15 @@ public class Main {
         service.pay("seed1", "cafe@orbit", new WalletDomain.Money(24500), "Coffee & snacks", false);
         service.pay("seed2", "maya@orbit", new WalletDomain.Money(125000), "Project share", false);
         service.pay("seed3", "arjun@orbit", new WalletDomain.Money(68000), "Books", false);
-        int port = args.length == 0 ? 8080 : Integer.parseInt(args[0]);
-        var server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 0);
+        String hostedPort = System.getenv("PORT");
+
+int port = args.length > 0
+    ? Integer.parseInt(args[0])
+    : hostedPort != null ? Integer.parseInt(hostedPort) : 8080;
+
+String host = hostedPort != null ? "0.0.0.0" : "127.0.0.1";
+
+var server = HttpServer.create(new InetSocketAddress(host, port), 0);
         server.createContext("/", x -> {
             try {
                 String path = x.getRequestURI().getPath();
